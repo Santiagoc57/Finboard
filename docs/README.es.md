@@ -2,6 +2,8 @@
 
 # FinBoard - Dashboard Financiero
 
+<p align="center"><sub><a href="../README.md">🇺🇸 English</a> · <strong>🇪🇸 Español</strong></sub></p>
+
 Este repo ahora tiene dos opciones:
 
 1. `frontend/` con Next.js + Tailwind (UI moderna y componentizada).
@@ -165,6 +167,3 @@ streamlit run app.py
 ## Changelog
 
 - Historial de cambios: `CHANGELOG.md`
-
-<p align="center"><sub><a href="../README.md">🇺🇸 English</a> · <strong>🇪🇸 Español</strong></sub></p>
-
