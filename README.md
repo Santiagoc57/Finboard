@@ -1,0 +1,129 @@
+<div align="center">
+  <img src="docs/assets/banner.svg" alt="FinBoard" width="880">
+  <p><sub><strong>🇺🇸 English</strong> · <a href="docs/README.es.md">🇪🇸 Español</a></sub></p>
+  <p>
+    <img src="https://img.shields.io/badge/Next.js-App%20Router-black?logo=nextdotjs" alt="Next.js">
+    <img src="https://img.shields.io/badge/FastAPI-Python-009688?logo=fastapi&logoColor=white" alt="FastAPI">
+    <img src="https://img.shields.io/badge/Tailwind-CSS-38bdf8?logo=tailwindcss&logoColor=white" alt="Tailwind">
+    <img src="https://img.shields.io/badge/data-FRED%20%C2%B7%20Stooq%20%C2%B7%20Yahoo-6366f1" alt="Data sources">
+    <img src="https://img.shields.io/badge/tests-Vitest%20%2B%20pytest-729b1b" alt="Tests">
+  </p>
+  <p><strong>A financial dashboard for indices, ETFs and currencies: compare performance, dig into one instrument, build a portfolio and export it all to Excel.</strong></p>
+</div>
+
+FinBoard pulls market data from free sources (FRED, Stooq and Yahoo Finance), lines everything up in one table with
+sparklines and KPIs, and lets you open any instrument in a Yahoo-style detail page. An analysis view adds portfolio
+tools such as a Markowitz efficient frontier, and an AI assistant (Gemini, with your own key) answers questions about
+what is on screen.
+
+> [!NOTE]
+> This is a personal research tool, not investment advice. Data comes from public sources and can be delayed or
+> incomplete.
+
+## Features
+
+| Feature | Description |
+| --- | --- |
+| **Indices & ETFs / Currencies** | Two markets with a snapshot table or a matrix by period, sparklines colored by their real slope, and KPI cards (biggest gain and loss in 24 h, active alerts, system status). |
+| **Filters as chips** | Range, timeframe, frequency, instrument and refresh, remembered per market. |
+| **Live refresh progress** | `POST /api/fetch/stream` (Server-Sent Events) reports progress instrument by instrument. A TTL cache avoids repeated calls. |
+| **Detail page** | One instrument at a time with its chart and stats, including custom sources and symbols. |
+| **Analysis** | Portfolio view with summary and matrix tables, line charts and a **Markowitz** efficient frontier where you can pin a portfolio. |
+| **AI assistant** | Ask about the data in view; it uses Gemini with the key stored in Settings. |
+| **Add instruments** | Add your own tickers from a modal. |
+| **Export** | Excel export that respects your filters, and PDF export of views. |
+| **Settings** | FRED key and API providers, stored on the backend. |
+
+## How it works
+
+```mermaid
+flowchart LR
+  ui["Next.js frontend<br/>/indices-etfs · /monedas · /detalle · /analisis · /ajustes"]
+  api["FastAPI backend<br/>/api/fetch · /api/fetch/stream · /api/detail · /api/export · /api/settings"]
+  cache[("TTL cache")]
+  fred["FRED"]
+  stooq["Stooq"]
+  yahoo["Yahoo Finance"]
+  gem["Gemini<br/>(your key)"]
+  ui -->|"REST + SSE"| api
+  api --> cache
+  api --> fred & stooq & yahoo
+  ui --> gem
+  api -->|"xlsx"| ui
+```
+
+A legacy single-file Streamlit version (`app.py`) is kept as a fallback prototype.
+
+## Getting started
+
+### Backend
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+export FRED_KEY="..."            # optional but recommended
+uvicorn backend.app.main:app --reload --port 8000
+```
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+cp .env.example .env.local       # NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+npm run dev
+```
+
+Open `http://localhost:3000` (frontend) and `http://localhost:8000/docs` (API docs).
+
+| Variable | Where | What it is |
+| --- | --- | --- |
+| `FRED_KEY` | backend | FRED API key (can also be set in Settings) |
+| `GEMINI_API_KEY` | backend | optional, for the AI assistant (can also be set in Settings) |
+| `FETCH_CACHE_TTL_SECONDS`, `FETCH_CACHE_MAX_ITEMS` | backend | cache tuning |
+| `NEXT_PUBLIC_API_BASE_URL` | frontend | backend URL |
+
+### Useful commands
+
+```bash
+cd frontend && npm run dev:reset   # clean .next and start dev
+cd frontend && npm run test        # frontend tests (Vitest)
+```
+
+## Deploy
+
+- **Backend on Render** (free plan): root `backend`, build `pip install -r requirements.txt`, start
+  `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, and set `FRED_KEY`. Free services sleep when idle, so the
+  first request can be slow.
+- **Frontend on Netlify**: deploy `frontend/` and set `NEXT_PUBLIC_API_BASE_URL` to the Render URL.
+
+The Spanish README has the exact commands and a note on moving the API into Next.js routes to drop the separate
+backend.
+
+## API
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | health check |
+| `GET` | `/api/assets?market=indices_etfs\|monedas` | instruments per market |
+| `POST` | `/api/fetch` | prices and returns |
+| `POST` | `/api/fetch/stream` | the same, with progress (SSE) |
+| `POST` | `/api/detail` | one instrument |
+| `POST` | `/api/export` | Excel file |
+| `GET` / `POST` | `/api/settings` | keys and providers |
+
+## Project structure
+
+```text
+backend/app/        FastAPI app, schemas, config
+backend/app/services market data, fetch cache, settings store
+backend/tests/      pytest
+frontend/app/       pages: indices-etfs, monedas, detalle, analisis, ajustes
+frontend/components dashboard, tables, charts, Markowitz, AI assistant, export
+app.py              legacy Streamlit prototype
+```
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).

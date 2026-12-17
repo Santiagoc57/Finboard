@@ -1,3 +1,5 @@
+<div align="center"><img src="assets/banner.svg" alt="FinBoard" width="880"></div>
+
 # FinBoard - Dashboard Financiero
 
 Este repo ahora tiene dos opciones:
@@ -163,3 +165,6 @@ streamlit run app.py
 ## Changelog
 
 - Historial de cambios: `CHANGELOG.md`
+
+<p align="center"><sub><a href="../README.md">🇺🇸 English</a> · <strong>🇪🇸 Español</strong></sub></p>
+
