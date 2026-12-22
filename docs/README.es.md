@@ -42,6 +42,8 @@ source .venv/bin/activate
 pip install -r backend/requirements.txt
 ```
 
+Desde la raíz, con el entorno activo, ejecuta `python -m pytest -q backend/tests` para probar el backend. Tras instalar las dependencias del frontend, usa `npm --prefix frontend run test` para probar la interfaz.
+
 Configurar FRED key (opcional pero recomendado):
 
 ```bash

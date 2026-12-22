@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test-and-build:
     runs-on: ubuntu-latest
@@ -21,7 +24,7 @@ jobs:
         run: pip install -r backend/requirements.txt
 
       - name: Run Backend Tests
-        run: pytest -q backend/tests
+        run: python -m pytest -q backend/tests
 
       - name: Setup Node
         uses: actions/setup-node@v4

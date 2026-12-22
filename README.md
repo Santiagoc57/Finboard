@@ -84,8 +84,9 @@ Open `http://localhost:3000` (frontend) and `http://localhost:8000/docs` (API do
 ### Useful commands
 
 ```bash
-cd frontend && npm run dev:reset   # clean .next and start dev
-cd frontend && npm run test        # frontend tests (Vitest)
+python -m pytest -q backend/tests    # run from the root with the virtual environment active
+npm --prefix frontend run test       # frontend tests (Vitest)
+npm --prefix frontend run dev:reset  # clean .next and start dev
 ```
 
 ## Deploy
