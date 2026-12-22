@@ -1,15 +1,12 @@
-<div align="center">
-  <img src="docs/assets/banner.svg" alt="FinBoard" width="880">
-  <p><sub><strong>🇺🇸 English</strong> · <a href="docs/README.es.md">🇪🇸 Español</a></sub></p>
-  <p>
-    <img src="https://img.shields.io/badge/Next.js-App%20Router-black?logo=nextdotjs" alt="Next.js">
-    <img src="https://img.shields.io/badge/FastAPI-Python-009688?logo=fastapi&logoColor=white" alt="FastAPI">
-    <img src="https://img.shields.io/badge/Tailwind-CSS-38bdf8?logo=tailwindcss&logoColor=white" alt="Tailwind">
-    <img src="https://img.shields.io/badge/data-FRED%20%C2%B7%20Stooq%20%C2%B7%20Yahoo-6366f1" alt="Data sources">
-    <img src="https://img.shields.io/badge/tests-Vitest%20%2B%20pytest-729b1b" alt="Tests">
-  </p>
-  <p><strong>A financial dashboard for indices, ETFs and currencies: compare performance, dig into one instrument, build a portfolio and export it all to Excel.</strong></p>
-</div>
+# FinBoard
+
+Compare indices, ETFs and currencies on one dashboard.
+
+**[Get started](#getting-started)** · [Español](docs/README.es.md) · [Contact](https://github.com/Santiagoc57/Finboard/issues/new?title=Contact%20%7C%20FinBoard) · [![CI](https://github.com/Santiagoc57/Finboard/actions/workflows/ci.yml/badge.svg)](https://github.com/Santiagoc57/Finboard/actions/workflows/ci.yml)
+
+**Try it.** Start the FastAPI backend and the Next.js frontend. Check `localhost:8000/docs`, then open `localhost:3000` and compare the timestamps for two instruments. Public feeds may be delayed or incomplete.
+
+<img src="docs/assets/social-preview.png" width="480" alt="FinBoard · Markets · Data visualization">
 
 FinBoard pulls market data from free sources (FRED, Stooq and Yahoo Finance), lines everything up in one table with
 sparklines and KPIs, and lets you open any instrument in a Yahoo-style detail page. An analysis view adds portfolio
@@ -127,3 +124,11 @@ app.py              legacy Streamlit prototype
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md).
+
+## Contact and contributions
+
+Interested in FinBoard or a collaboration? [Feel free to contact me on GitHub](https://github.com/Santiagoc57/Finboard/issues/new?title=Contact%20%7C%20FinBoard).
+
+[Report a bug](https://github.com/Santiagoc57/Finboard/issues/new?template=bug.md) or [suggest a feature](https://github.com/Santiagoc57/Finboard/issues/new?template=feature.md). For a first contribution, try the setup guide and send a correction for any step that was unclear.
+
+Issues are public. Leave out personal data and credentials. If this helped, consider a star or [explore my other projects](https://github.com/Santiagoc57?tab=repositories).

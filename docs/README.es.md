@@ -1,8 +1,12 @@
-<div align="center"><img src="assets/banner.svg" alt="FinBoard" width="880"></div>
+# FinBoard
 
-# FinBoard - Dashboard Financiero
+Compara índices, ETF y divisas en un panel.
 
-<p align="center"><sub><a href="../README.md">🇺🇸 English</a> · <strong>🇪🇸 Español</strong></sub></p>
+**[Cómo empezar](#arquitectura-nueva)** · [English](../README.md) · [Contacto](https://github.com/Santiagoc57/Finboard/issues/new?title=Contacto%20%7C%20FinBoard) · [![CI](https://github.com/Santiagoc57/Finboard/actions/workflows/ci.yml/badge.svg)](https://github.com/Santiagoc57/Finboard/actions/workflows/ci.yml)
+
+**Primera prueba.** Inicia FastAPI y Next.js. Abre `localhost:8000/docs` y luego compara las fechas de dos instrumentos en `localhost:3000`. Los datos públicos pueden llegar tarde o incompletos. Esta herramienta es para investigación.
+
+<img src="assets/social-preview.png" width="480" alt="FinBoard · Markets · Data visualization">
 
 Este repo ahora tiene dos opciones:
 
@@ -167,3 +171,11 @@ streamlit run app.py
 ## Changelog
 
 - Historial de cambios: `CHANGELOG.md`
+
+## Contacto y colaboración
+
+¿Te interesa FinBoard o quieres colaborar? [No dudes en contactarme por GitHub](https://github.com/Santiagoc57/Finboard/issues/new?title=Contacto%20%7C%20FinBoard).
+
+[Reporta un error](https://github.com/Santiagoc57/Finboard/issues/new?template=bug.md) o [propón una mejora](https://github.com/Santiagoc57/Finboard/issues/new?template=feature.md). Para empezar, prueba la guía y envía una corrección con el paso que te generó dudas.
+
+Los reportes son públicos. Omite datos personales y credenciales. Si te resultó útil, puedes dejar una estrella o [ver mis otros proyectos](https://github.com/Santiagoc57?tab=repositories).
